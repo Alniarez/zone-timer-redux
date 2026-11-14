@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.10
+
+- Updated UI library (AlnUI 3)
+- Altered options menu
+
 ## 1.2.9
 
 - Tainted menu fix
