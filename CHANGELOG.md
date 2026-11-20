@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.11
+- Lower gold milestones on Forever
+
 ## 1.2.10
 
 - Updated UI library (AlnUI 3)

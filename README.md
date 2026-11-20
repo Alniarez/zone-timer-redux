@@ -10,9 +10,9 @@ Updated to work on most versions of World of Warcraft.
 - Tracks gold earned in each zone
 - Per-character and account-wide data views
 - Zone tally with time and gold totals, sortable by time or gold
-- Milestone notifications for time and gold thresholds
+- Milestone notifications for time (30m, 1h, 2h, 3h, 5h, then every 10h up to 200h) and gold (every 1,000g; on Forever 1g, 5g, 10g, 25g, 50g, then every 100g)
 - Window themes
-- Native settings panel (Interface -> AddOns -> Zone Timer Redux)
+- Settings in Options -> AddOns -> Zone Timer Redux
 
 ## Commands
 

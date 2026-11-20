@@ -312,18 +312,42 @@ function ZoneTimerRedux:CheckMilestones(zone, totalSeconds)
     end
 end
 
+-- Forever's gold is much lower: 1g, 5g, 10g, 25g, 50g, then every 100g. Retail: every 1,000g.
+local IS_FOREVER = WOW_PROJECT_CAMELOT ~= nil and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
+local FOREVER_GOLD_MILESTONES = { 1, 5, 10, 25, 50 }
+
+---The gold milestones up to `gold`, each with the key it's saved under.
+---@param gold number
+---@return table
+local function GoldMilestones(gold)
+    local list = {}
+    if IS_FOREVER then
+        for _, amount in ipairs(FOREVER_GOLD_MILESTONES) do
+            if amount <= gold then
+                table.insert(list, { amount = amount, key = "gold" .. amount })
+            end
+        end
+        for amount = 100, gold, 100 do
+            table.insert(list, { amount = amount, key = "gold" .. amount })
+        end
+    else
+        for k = 1, math.floor(gold / 1000) do
+            table.insert(list, { amount = k * 1000, key = "g" .. k })
+        end
+    end
+    return list
+end
+
 function ZoneTimerRedux:CheckGoldMilestones(zone, totalCopper)
     if not zone then return end
     local ann = ActiveMilestones()
     ann[zone] = ann[zone] or {}
-    local goldK = math.floor(totalCopper / 1000000)  -- 1,000g = 1,000,000 copper
-    for k = 1, goldK do
-        local key = "g" .. k
-        if not ann[zone][key] then
-            ann[zone][key] = true
-            DebugPrint(string.format("Gold milestone %dk reached in %q (alerts: %s)", k, zone, tostring(ZoneTimerSettings.showAlerts)))
+    for _, m in ipairs(GoldMilestones(math.floor(totalCopper / 10000))) do
+        if not ann[zone][m.key] then
+            ann[zone][m.key] = true
+            DebugPrint(string.format("Gold milestone %dg reached in %q (alerts: %s)", m.amount, zone, tostring(ZoneTimerSettings.showAlerts)))
             if ZoneTimerSettings.showAlerts then
-                ZoneTimerRedux_ShowGoldMilestoneAlert(zone, k * 1000)
+                ZoneTimerRedux_ShowGoldMilestoneAlert(zone, m.amount)
             end
         end
     end

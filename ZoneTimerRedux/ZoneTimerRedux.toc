@@ -1,7 +1,7 @@
 ## Interface: 120105, 20505, 50504, 11508, 16001
 ## Title: ZoneTimer Redux
 ## Notes: Tracks time and gold per zone.
-## Version: 1.2.9
+## Version: 1.2.11
 ## Author: Alniarez
 ## X-Curse-Project-ID: 1587387
 ## OptionalDeps: AlniDev
@@ -12,6 +12,7 @@
 Core.lua
 
 Libs/AlnUI.lua
+Libs/AlnUISettings.lua
 UI.lua
 
 Settings.lua

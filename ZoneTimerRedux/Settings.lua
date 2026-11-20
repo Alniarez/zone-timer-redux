@@ -1,6 +1,5 @@
 -- ZoneTimerRedux/Settings.lua
--- Settings page, drawn on its own frame (canvas): addon options on Blizzard's settings rows get its Discord
--- settings blocked
+-- Settings page
 
 if not (Settings and Settings.RegisterCanvasLayoutCategory) then return end
 
