@@ -1,1 +1,1 @@
-- Tainted menu fix
+- Basic and Panel themes fix

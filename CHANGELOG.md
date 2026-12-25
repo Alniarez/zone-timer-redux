@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.12
 
 - Updated UI library (AlnUI 4)
 
