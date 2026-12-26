@@ -8,7 +8,6 @@ ignore:
   - CHANGELOG.md
   - WHATS_NEW.md
   - pkgmeta.yaml
-  - publish.fish
 
 manual-changelog:
   filename: WHATS_NEW.md
