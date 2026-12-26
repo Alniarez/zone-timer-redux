@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.13
+
+- TOC update
+
 ## 1.2.12
 
 - Updated UI library (AlnUI 4)
